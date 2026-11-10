@@ -1,14 +1,14 @@
-# LAW — `podmesh-windows-mount` (v2.4.1)
+# LAW — `podmesh-windows-mount` (v2.5.3)
 
 ## Non-Negotiable Invariants
 
 1. **Userland-First Default (`install-userland` / `daemon`)**:
-   - By default, the FUSE drive (`Z:\`) MUST be mounted in **Pure Userland** inside the user's interactive session (`Session 1`, `/RL LIMITED`) without requiring `SYSTEM` or Administrator privilege escalation at runtime.
+   - By default, the FUSE drive (`Z:\`) MUST be mounted in **Pure Userland** inside the user's interactive session (`Session 1`, `/RL LIMITED`, `DataProtectionScope::CurrentUser`) without requiring `SYSTEM` or Administrator privilege escalation at runtime.
 2. **Explicit Under-the-Hood Global Mode (`install-global` / `--global`)**:
-   - Because Windows NT isolates userland DOS devices (`\Sessions\0\DosDevices\<LUID>\Z:`) from `Session 0` (`sshd` / services), `podmesh-windows-mount` keeps under the hood an explicit **Global Mode (`install-global`)** (`SYSTEM` + `-o FileSecurity=D:P(A;;FA;;;WD)` -> `\GLOBAL??\Z:`) for when an AI Agent over SSH (`Session 0`) or a system service requires direct access to `Z:\` alongside `explorer.exe`.
-3. **Native Windowless Supervision (`CREATE_NO_WINDOW`)**:
-   - Background execution MUST use native Win32 process creation flags (`CREATE_NO_WINDOW = 0x08000000`) and a built-in Rust watchdog loop (`supervise`), with zero reliance on fragile `.vbs` wrappers.
-4. **Graceful Cache Drain Before Unmount**:
-   - Unmounting (`unmount`) MUST verify that the VFS writeback cache (`127.0.0.1:5572/vfs/stats`) has `uploadsInProgress == 0` and `uploadsQueued == 0` before calling `core/quit`, preventing silent truncation of in-flight 4 MiB CAS chunks.
-5. **Single SPICE Guest Agent Service (`spice-agent`)**:
-   - On Proxmox VE Windows 11 guests using `vga: qxl`, `tablet: 1` MUST be enabled on the hypervisor and only the modern `spice-agent` service may own `\\.\Global\com.redhat.spice.0` (legacy `vdservice` must be removed).
+   - Because Windows NT isolates userland DOS devices (`\Sessions\0\DosDevices\<LUID>\Z:`) from `Session 0` (`sshd` / services), `podmesh-windows-mount` keeps an explicit **Global Mode (`install-global`)** (`SYSTEM` + `-o FileSecurity=D:P(A;;FA;;;WD)` + `DataProtectionScope::LocalMachine` -> `\GLOBAL??\Z:`) for cross-session service/SSH visibility.
+3. **Fail-Closed Secrets, Strict SID Allowlist + Owner Validation & Zero `CommandLine` Exposure**:
+   - Zero hardcoded fallback keys are permitted. Secrets, DPAPI blobs, and RC tokens MUST be staged atomically with pre-locked `.NET` `FileSecurity`/`DirectorySecurity` DACLs (`SetAccessRuleProtection($true, $false)` + explicit ACE wipe), verified against strict SID allowlists (`{S-1-5-18, S-1-5-32-544}` in Global mode; `{S-1-5-18, S-1-5-32-544, CurrentUser}` in Userland mode) for both `Owner` and every `Allow` ACE, and MUST NEVER appear in `Win32_Process.CommandLine`.
+4. **Native Windowless Supervision (`CREATE_NO_WINDOW`) & Authenticated Per-Drive RC**:
+   - Background execution MUST use native Win32 `CREATE_NO_WINDOW` (`0x08000000`) supervision (`supervise`) and protect each drive's loopback RC port (`5572 + ('Z' - drive)`) with an independent 128-bit CSPRNG token (`--rc-user=podmesh`).
+5. **Graceful Cache Drain & Non-Destructive Stranded Cache Receipt**:
+   - Unmounting (`unmount`) MUST verify via authenticated RC (`/vfs/stats`) that `uploadsInProgress == 0` and `uploadsQueued == 0` before calling `/core/quit`, and preserve dirty cache extents with `podmesh-windows-stranded-cache.json` if drain times out.

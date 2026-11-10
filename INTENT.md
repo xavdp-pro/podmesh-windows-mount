@@ -1,8 +1,8 @@
-# INTENT — `podmesh-windows-mount` (v2.4.1)
+# INTENT — `podmesh-windows-mount` (v2.5.3)
 
 ## Why `podmesh-windows-mount` Exists
 
-`podmesh-windows-mount` is the **Native Windows FUSE Drive Mount Utility** for the PodMesh and MeshFS v2.4.1 ecosystem.
+`podmesh-windows-mount` is the **Native Windows FUSE Drive Mount Utility** for the PodMesh and MeshFS v2.5.3 ecosystem.
 
 While Linux nodes mount MeshFS directly via kernel FUSE (`fuse3`), Windows workstations and servers require a kernel-mode filesystem proxy to project the deduplicated 4 MiB Content-Addressable Storage (CAS) pool as a native local drive letter (e.g., `Z:\` / `MeshFS-CAS (Z:)`).
 

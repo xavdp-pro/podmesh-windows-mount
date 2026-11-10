@@ -33,7 +33,7 @@ Add-WindowsCapability -Online -Name OpenSSH.Server~~~~0.0.1.0 -ErrorAction Silen
 Set-Service -Name sshd -StartupType Automatic
 Start-Service sshd
 
-$sshKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAID4ezzmrooG7FixkJrs1CgwIF5yN2DxLrrq7nP0c0DA0 zaza@ssd.ici"
+$sshKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAID4ezzmrooG7FixkJrs1CgwIF5yN2DxLrrq7nP0c0DA0 operator@example.invalid"
 New-Item -Path "C:\ProgramData\ssh" -ItemType Directory -Force -ErrorAction SilentlyContinue | Out-Null
 $adminKeyPath = "C:\ProgramData\ssh\administrators_authorized_keys"
 Set-Content -Path $adminKeyPath -Value $sshKey -Encoding Ascii
