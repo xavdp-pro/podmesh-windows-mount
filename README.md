@@ -59,3 +59,7 @@ schtasks /Run /TN "PodMesh-MeshFS-Drive"
 
 All live qualification reports, SPICE/XRDP cursor fixes (`tablet: 1`), and SHAPER Council counter-reviews are maintained in:
 - `https://github.com/xavdp-pro/podmesh-windows-mount-lab` (branch `v2.4.x`)
+
+## Work with Xavier de Poorter
+
+I design and build infrastructure, custom applications and SaaS products. If you’re starting a project or need help with an existing system, email me directly at [xavier@xavdp.pro](mailto:xavier@xavdp.pro). A few lines about what you want to build or improve are enough. [Explore my work](https://xavdp.pro/).
