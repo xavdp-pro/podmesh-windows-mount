@@ -1,9 +1,9 @@
 [package]
 name = "podmesh-windows-mount"
-version = "2.5.3"
+version = "2.5.6"
 edition = "2021"
 description = "PodMesh Windows Native Drive Mount Utility (Z:\\) via WinFsp FUSE & 4MB CAS (Userland-First + Optional Global Mode)"
-license = "Apache-2.0"
+license = "AGPL-3.0-or-later"
 authors = ["Xavier de Poorter <xavier@xavdp.pro>"]
 
 [[bin]]

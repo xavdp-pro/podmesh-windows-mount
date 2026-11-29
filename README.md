@@ -1,4 +1,4 @@
-# PodMesh Windows Mount (`podmesh-windows-mount` v2.5.3)
+# PodMesh Windows Mount (`podmesh-windows-mount` v2.5.6)
 
 Native Windows 11 / Windows Server FUSE Drive Mount Utility (`Z:\`) for the **PodMesh MeshFS 4 MiB BLAKE3 Content-Addressable Storage (CAS)** engine, powered by **WinFsp 2.0** (`#![forbid(unsafe_code)]`, pure Rust `std`).
 
@@ -22,7 +22,7 @@ In accordance with **Shaper OS / PodMesh Sovereignty Laws**, `podmesh-windows-mo
 
 ---
 
-## Key Security & Reliability Features in v2.5.3
+## Key Security & Reliability Features in v2.5.6
 
 1. **Fail-Closed Credential Resolution & Windows DPAPI Secret Store**:
    - Zero hardcoded fallback keys: refuses to start (`FAIL-CLOSED`) if no valid credentials are provisioned.
@@ -65,3 +65,15 @@ schtasks /Run /TN "PodMesh-MeshFS-Drive"
 # 5. Graceful Unmount (Drains VFS writeback cache before detaching Z:)
 & "C:\Program Files\PodMesh\podmesh-windows-mount.exe" unmount Z: --global
 ```
+
+## Work with Xavier de Poorter
+
+I design and build infrastructure, custom applications and SaaS products. If you’re starting a project or need help with an existing system, email me directly at [xavier@xavdp.pro](mailto:xavier@xavdp.pro). A few lines about what you want to build or improve are enough. [Explore my work](https://xavdp.pro/).
+
+---
+
+## Support
+
+If you find this project useful and would like to support its development, you can buy me a coffee:
+
+[![Buy Me A Coffee](https://img.shields.io/badge/Buy%20Me%20A%20Coffee-support-FFDD00?style=for-the-badge&logo=buy-me-a-coffee&logoColor=black)](https://buymeacoffee.com/xavdp)
