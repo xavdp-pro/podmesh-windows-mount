@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-or-later
 // PodMesh Windows Native Drive Mount Utility (podmesh-windows-mount v2.5.3)
 // Native WinFsp FUSE Drive Mount Utility (Z:\) for Windows 11 / Windows Server
 
